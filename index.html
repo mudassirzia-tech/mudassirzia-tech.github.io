@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mudassir Zia - Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Mudassir Zia, a QA engineer in Karachi, Pakistan working on test automation and AI product quality. A simple résumé-style homepage with a left sidebar holding a photo and contact links, and sections for about, tools, education, work experience and certifications.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{font-family:Arial,sans-serif;margin:0;padding:0;background-color:#ffffff;color:#333;display:flex;justify-content:center}
+.sidebar{width:280px;flex-shrink:0;padding:40px 20px 20px;border-right:1px solid #ddd;background-color:#f1f5f9;text-align:center}
+.sidebar img{width:120px;height:120px;border-radius:50%;display:block;margin:0 auto 15px;object-fit:cover}
+.sidebar h2{font-size:1.5em;margin-top:0;color:#333}
+.sidebar p{color:#555;font-size:.9em;margin-bottom:1em}
+.contact-info{text-align:left;font-size:.9em;margin-top:20px;line-height:1.8}
+.contact-info p{display:flex;align-items:center;margin:10px 0;color:#333}
+.contact-info svg{width:16px;height:16px;margin-right:10px;fill:#555;flex-shrink:0}
+.content{flex-grow:1;padding:30px 40px 20px;min-width:0}
+.content h1{font-size:2em;color:#333}
+.content h2{font-size:1.5em;color:#333;border-bottom:2px solid #ddd;padding-bottom:5px;margin-top:30px}
+.content p,.content ul{font-size:.95em;color:#444}
+ul{padding-left:20px;margin:0}
+ul li{margin-bottom:8px}
+a{color:#007acc;text-decoration:none}
+a:hover{text-decoration:none;color:#005a99}
+.ext{width:.8em;height:.8em;margin-left:4px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){
+  body{flex-direction:column;padding:0}
+  .sidebar{width:100%;border-right:none;border-bottom:1px solid #ddd}
+  .content{padding:10px 20px 30px}
+}
+.ph{background:#fff3cd;color:#7a5b00;border-radius:3px;padding:0 3px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;width:100%;max-height:75vh;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.15);padding:12px 40px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(100%);visibility:hidden;transition:transform .3s ease,visibility .3s;z-index:21}
+body.more-open .overlay{opacity:1;visibility:visible}
+body.more-open .sheet{transform:none;visibility:visible}
+.grab{width:44px;height:5px;border-radius:3px;background:#ddd;margin:0 auto 8px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}
+.sheet h2{margin-top:10px}
+.sheet-head h2{flex:1;margin-right:12px}
+.close{border:none;background:#f1f5f9;border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1;cursor:pointer;color:#333}
+.close:hover{background:#e2e8f0}
+.contact-info p.more{border-top:2px solid #ddd;margin-top:20px;padding-top:16px}
+.sheet h2{font-size:1.5em;color:#333;border-bottom:2px solid #ddd;padding-bottom:5px;margin:30px 0 14px}
+.sheet .sheet-head h2{font-size:2em;border-bottom:none;padding:0;margin:10px 12px 0 0;flex:1}
+.sheet p,.sheet ul{font-size:.95em;color:#444}
+html{-webkit-text-size-adjust:100%}
+body{overflow-wrap:break-word}
+body.more-open{overflow:hidden}
+@media (max-width:760px){
+  .sidebar{padding:28px 20px 20px}
+  .contact-info{max-width:360px;margin:16px auto 0}
+  .contact-info p{margin:0;padding:10px 0}
+  .contact-info p.more{margin-top:8px;padding-top:14px}
+  .content h1{font-size:1.7em}
+  .content h2{font-size:1.3em}
+  .sheet{padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:85vh;max-height:85dvh}
+  .sheet .sheet-head h2{font-size:1.6em}
+  .sheet h2{font-size:1.25em;margin-top:24px}
+  .close{width:40px;height:40px}
+}
+.sheet{left:auto;top:0;right:0;bottom:0;width:60vw;min-width:min(480px,100%);max-height:none;height:100%;border-radius:0;border-left:1px solid #ddd;box-shadow:-8px 0 30px rgba(0,0,0,.12);padding:calc(20px + env(safe-area-inset-top,0px)) 28px calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(100%)}
+.grab{display:none}
+.sheet .sheet-head h2{font-size:1.6em}
+@media (max-width:760px){.sheet{width:100%;max-height:none;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <img src="data:image/jpeg;base64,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" alt="Mudassir Zia">
+  <h2>Mudassir Zia</h2>
+  <p>QA Engineer @ Veeam Software</p>
+  <div class="contact-info">
+    <p><svg viewBox="0 0 384 512"><path d="M172 501c-100-145-172-240-172-309C0 86 86 0 192 0s192 86 192 192c0 69-72 164-172 309a26 26 0 0 1-40 0zm20-229a80 80 0 1 0 0-160 80 80 0 0 0 0 160z"/></svg>Karachi, Pakistan</p>
+    <p><svg viewBox="0 0 512 512"><path d="M64 128h384v32L256 288 64 160zm0 80l192 128 192-128v176H64z"/></svg><a href="mailto:ziamudassir785@gmail.com">Email</a></p>
+    <p><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+923159716754">+92 315 9716754</a></p>
+    <p><svg viewBox="0 0 448 512"><path d="M416 32H32A32 32 0 0 0 0 64v384a32 32 0 0 0 32 32h384a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32zM135 416H69V203h66zM102 174a38 38 0 1 1 0-77 38 38 0 0 1 0 77zm314 242h-66V312c0-25-1-57-35-57s-40 27-40 55v106h-66V203h63v29h1c9-17 30-35 62-35 67 0 80 44 80 102z"/></svg><a href="https://www.linkedin.com/in/mudassir-zia" target="_blank">LinkedIn</a></p>
+    <p class="more"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><a href="#" data-sheet="tpl-more" data-title="Beyond Work">Beyond work</a></p>
+  </div>
+</div>
+
+<div class="content">
+  <h1>Mudassir Zia</h1>
+  <p>I’m a Software QA Engineer with a product mindset, driven by curiosity about how products are built, how they evolve, and how they create value for the people who use them. Over the past 4 years, I’ve worked across product-led technology companies, contributing to enterprise B2B SaaS solutions in highly regulated and compliance-driven domains — from Life Sciences and Commercial Compliance at qordata to Data Security, Privacy, and AI Governance at Securiti AI, now part of Veeam’s broader Data Resilience and AI Trust ecosystem.</p>
+  <p>My journey has taken me through different stages of the product lifecycle — from building products from the ground up (0→1) to contributing to major product revamps, scaling existing capabilities, and addressing the evolving needs of global enterprise customers. Having worked in both product engineering and customer-facing environments, I’ve developed an appreciation for the intersection of technology, business, and customer experience. I collaborate closely with engineering, product, design, and customer delivery teams to translate complex business and regulatory requirements into reliable, scalable, and user-centric solutions.</p>
+  <p>My technical expertise spans end-to-end quality engineering, test automation, AI model testing, functional, API, performance, and database testing, and requirement refinement. I have hands-on experience building automation suites using Playwright with TypeScript, Selenium, and Mabl, with a focus on improving test coverage, engineering efficiency, and release confidence.</p>
+  <p>Beyond testing, I’m deeply passionate about Product Management. I enjoy understanding business needs, analyzing user behavior, exploring customer pain points, and contributing insights that shape better product decisions. I have a strong interest in B2B and B2C SaaS products, product strategy, data-driven decision-making, user experience, and product analytics, and I’m particularly interested in how emerging technologies, especially AI, are transforming the way we build, test, and scale products.</p>
+
+  <h2>Education</h2>
+  <ul>
+    <li>MS in Software Project Management (2025 - 2027), <a href="https://www.nu.edu.pk/" target="_blank">National University of Computer and Emerging Sciences<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+    <li>BS in Software Engineering (2018 - 2022), <a href="https://www.neduet.edu.pk/" target="_blank">NED University of Engineering and Technology<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+  </ul>
+
+  <h2>Work Experience</h2>
+  <ul>
+    <li>QA Engineer @ <a href="https://www.veeam.com/" target="_blank">Veeam Software<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>, Jan 2026 - Present
+      <ul>
+        <li>Integrating Securiti’s Data Command Center capabilities into Veeam’s enterprise data protection and resilience portfolio.</li>
+      </ul>
+    </li>
+    <li>QA Engineer @ <a href="https://securiti.ai/" target="_blank">Securiti<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>, Dec 2024 - Dec 2025
+      <ul>
+        <li>Veeam Software acquired Securiti.</li>
+      </ul>
+    </li>
+    <li>SQA Engineer @ <a href="https://www.qordata.com/" target="_blank">qordata Inc.<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>, Jan 2024 - Nov 2024
+      <ul>
+        <li>Helped build and deliver quality B2B SaaS compliance software for the life sciences industry, including a Global HCP Engagement Solution and a Grants &amp; Sponsorships Management Solution that helps compliance teams streamline their processes and manage interactions with HCPs.</li>
+      </ul>
+    </li>
+    <li>Associate SQA Engineer @ <a href="https://www.qordata.com/" target="_blank">qordata Inc.<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>, Nov 2022 - Dec 2023
+      <ul>
+        <li>Tested web-based applications for functionality, usability, and performance, and performed database testing using T-SQL queries to verify data integrity and dashboard visualizations.</li>
+        <li>Ensured consistent behavior across geographical regions, including multi-tenancy for secure data isolation and multi-currency conversion.</li>
+        <li>Applied regression, functional, integration, performance, and E2E testing, and wrote clear test cases that follow the SOPs.</li>
+        <li>Worked with development and product teams to identify, document, and prioritize defects and enhancements.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>Products I Have Worked On</h2>
+  <p><strong>At Securiti</strong> &middot; <a href="#" data-sheet="tpl-securiti" data-title="My contributions at Securiti">My contributions &rsaquo;</a></p>
+  <ul>
+    <li><a href="https://securiti.ai/data-subject-request-automation/" target="_blank">Data Subject Rights<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - Automates how organizations receive, verify and fulfill requests from people to access, correct or delete their personal data under privacy laws such as GDPR and CCPA.
+    </li>
+    <li><a href="https://securiti.ai/privacy-center/dynamic-privacy-notices/" target="_blank">Privacy Notice<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - Lets organizations build and publish privacy notices and keep them up to date as their data processing changes.
+    </li>
+  </ul>
+  <p><strong>At qordata Inc.</strong> &middot; <a href="#" data-sheet="tpl-qordata" data-title="My contributions at qordata Inc.">My contributions &rsaquo;</a></p>
+  <ul>
+    <li><a href="https://www.qordata.com/engageagent/" target="_blank">Global HCP Engagement Solution (now EngageAgent)<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - Captures each healthcare professional engagement, contract and payment as it happens, so engagements are documented in a compliant way and feed accurate spend reporting.
+    </li>
+    <li><a href="https://www.qordata.com/grants-sponsorships-management-solution/" target="_blank">Grants &amp; Sponsorships Management Solution<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - A centralized portal where life sciences compliance teams review and approve charitable donation, research grant and sponsorship requests, with a full audit trail and real-time tracking of funds.
+    </li>
+    <li><a href="https://www.qordata.com/webinar/critical-data-points-for-aggregate-spend-reporting" target="_blank">Aggregate Spend Reporting<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - Reporting of payments made to healthcare professionals and organizations, where spend data is consolidated and validated so companies can submit accurate transparency reports, such as Sunshine Act and state reports.
+    </li>
+  </ul>
+
+  <h2>Tools</h2>
+  <ul>
+    <li>Automation: Playwright, Selenium, Mabl (TypeScript)</li>
+    <li>Version control and CI/CD: Git / Bitbucket, Jenkins</li>
+    <li>Databases: Microsoft SQL Server, pgAdmin (PostgreSQL), DBeaver</li>
+    <li>Performance and API testing: JMeter, BlazeMeter, Postman</li>
+    <li>Test management and tracking: TestRail, BrowserStack, Jira, Asana</li>
+    <li>Logs and analytics: Kibana, Mixpanel</li>
+  </ul>
+
+  <h2>Certifications</h2>
+  <ul>
+    <li><a href="https://www.credly.com/badges/d61c10b2-3d49-4117-b243-0eeaf1e77d0b/public_url" target="_blank">Claude Code Masterclass: Code Faster with Agentic AI<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - O’Reilly, Aug 2026</li>
+    <li><a href="https://verify.skilljar.com/c/mjnta8utew4v" target="_blank">Claude Code in Action<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - Anthropic, Jun 2026</li>
+    <li><a href="https://verify.skilljar.com/c/hxeq8358w28g" target="_blank">Claude Code 101<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - Anthropic, May 2026</li>
+    <li><a href="https://www.coursera.org/account/accomplishments/specialization/AFGOJYWCIXV1" target="_blank">Google Prompting Essentials<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - Google, Jun 2025</li>
+    <li><a href="https://pstb.pk/testers/Certified%20Tester%20Foundation%20Level" target="_blank">Certified Tester Foundation Level (CTFL)<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - ISTQB, Feb 2024</li>
+    <li><a href="https://drive.google.com/file/d/1KAf_c2zb8J7zq4k9pLBgzli53gWQ3mK5/view?usp=sharing" target="_blank">Product Analytics Micro-Certification (PAC)<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a> - Product School, Sep 2023</li>
+  </ul>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2 id="sheetTitle">Beyond Work</h2><button class="close" id="closeMore" aria-label="Close">&times;</button></div>
+  <div id="sheetBody"></div>
+</div>
+<template id="tpl-more">
+  <p>When I’m not testing software, you’ll usually find me outdoors or on a court.</p>
+  <h2>What I Do Outside Work</h2>
+  <ul>
+    <li>Hiking</li>
+    <li>Trekking</li>
+    <li>Running</li>
+    <li>Playing padel</li>
+  </ul>
+  <h2>Find Me Online</h2>
+  <ul>
+    <li>LinkedIn: <a href="https://www.linkedin.com/in/mudassir-zia" target="_blank">mudassir-zia<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+  </ul>
+</template>
+<template id="tpl-securiti">
+  <p>I joined Securiti as a QA Engineer just as the revamp of Data Subject Rights and Privacy Notice was starting, and I was there to see both grow from a handful of features into much more complete products. Alongside testing, I worked directly with large customers in a customer-facing role.</p>
+  <h2>Data Subject Rights</h2>
+  <p>When I joined, Data Subject Rights had only a few features. I was part of the team through its major revamp, testing as the product was rebuilt and expanded, and working directly with large customers along the way.</p>
+  <h2>Privacy Notice</h2>
+  <p>Privacy Notice followed a similar path. I joined as its revamp began, when it had only a few features, and tested it as it was rebuilt into a much fuller product, again working directly with large customers.</p>
+</template>
+<template id="tpl-qordata">
+  <p>I joined qordata as an Associate SQA Engineer and grew into an SQA Engineer, working in a cross-functional team that took two life sciences compliance products, HCP Engagement and Grants &amp; Sponsorships Management, from an early idea to live products used by customers.</p>
+  <h2>Global HCP Engagement Solution (now EngageAgent)</h2>
+  <p>I was part of the team that built this product from scratch, joining when it was still just an idea. I tested it from the very first MVP release and kept testing as it grew into a full-fledged feature, covering functional, regression, integration and end-to-end flows, and checking that it worked correctly across regions, with separate data for each customer and currency conversion. Once customers started coming on board, I supported their onboarding, and later took on customer-specific requests, testing each customer’s preferred configuration while making sure the core product kept working as before. Throughout, I worked closely with developers and the product team to refine requirements and to report and prioritize defects.</p>
+  <h2>Grants &amp; Sponsorships Management Solution</h2>
+  <p>I was part of the team that took this product from an initial idea to a live solution, testing from the first MVP release as it grew into a complete, customer-ready feature. I tested the full request workflow, from submission and compliance review through approval, along with the audit trail and fund tracking. After launch, I supported new customers as they were onboarded and handled customer-specific requests, testing each customer’s preferred approval process and settings without affecting the core product.</p>
+</template>
+<script>
+(function(){
+  var b=document.body,s=document.getElementById('sheet'),t=document.getElementById('sheetTitle'),body=document.getElementById('sheetBody'),c=document.getElementById('closeMore'),last=null;
+  function show(title,id,opener){
+    var tpl=document.getElementById(id);
+    t.textContent=title;
+    body.innerHTML='';
+    body.appendChild(tpl.content.cloneNode(true));
+    s.scrollTop=0;
+    b.classList.add('more-open');
+    s.setAttribute('aria-hidden','false');
+    last=opener;
+    c.focus();
+  }
+  function close(){
+    b.classList.remove('more-open');
+    s.setAttribute('aria-hidden','true');
+    if(last)last.focus();
+  }
+  document.querySelectorAll('[data-sheet]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      show(el.getAttribute('data-title'),el.getAttribute('data-sheet'),el);
+    });
+  });
+  c.addEventListener('click',close);
+  document.getElementById('overlay').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('more-open'))close();});
+})();
+</script>
+</body>
+</html>
